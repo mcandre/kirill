@@ -1,6 +1,6 @@
 [package]
 name = "kirill"
-description = "JSON Schema validator"
+description = "JSON validator"
 version = "0.0.13"
 edition = "2024"
 authors = ["Andrew Pennebaker <n4jm4@pm.me>"]
