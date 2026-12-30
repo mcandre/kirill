@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>kirill: Guide</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Play:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="pastel.css">
+    <link rel="stylesheet" href="icons.css">
+</head>
+<body>
+    <div class="page-shell">
+        <aside id="toc-sidebar" class="toc-sidebar collapse">
+            <button class="sidebar-close" type="button" data-bs-toggle="collapse" data-bs-target="#toc-sidebar" aria-expanded="true" aria-controls="toc-sidebar" aria-label="Close Table of Contents">
+                <i class="bi bi-x"></i>
+            </button>
+            <div class="toc-sidebar-scrollbox">
+                <ul class="m-0" data-toc></ul>
+            </div>
+        </aside>
+        <div class="page-main">
+            <button class="sidebar-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#toc-sidebar" aria-expanded="false" aria-controls="toc-sidebar" aria-label="Toggle Table of Contents">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="px-4 pt-4">
+                <div class="text-center">
+                    <h1 id="logo"><a class="btn btn-lg border-0 btn-outline-danger btn-no-hover" href="./">kirill</a></h1>
+                    <p>
+                        <a href="install.html" class="me-2 text-nowrap"><i class="bi bi-lightning-charge me-1"></i>Install</a>
+                        <a href="guide.html" class="me-2 text-nowrap"><i class="bi bi-map-fill me-1"></i>Guide</a>
+                        <a href="https://github.com/mcandre/kirill" class="me-2 text-nowrap"><i class="bi bi-github me-1"></i>GitHub</a>
+                    </p>
+                    <p><em>JSON validator</em></p>
+                </div>
+            </div>
+            <div class="px-4 pt-2">
+                <div class="mx-auto w-75">
+                    <h1 id="guide"><a class="header-anchor" href="#guide">Guide</a></h1>
+                    <p>How to use kirill.</p>
+                    <p><a href="mandoc/kirill.html" target="_blank" rel="noopener noreferrer"><i class="bi bi-journal-text me-1"></i>man page</a></p>
+                    <h1 id="about"><a class="header-anchor" href="#about">About</a></h1>
+                    <p>kirill scans projects large and small for JSON correctness.</p>
+                    <h2 id="features"><a class="header-anchor" href="#features">Features</a></h2>
+                    <ul>
+                        <li>Check for basic JSON(5) syntactical validity</li>
+                        <li>Identify JSON(5) files recursively in large project directories</li>
+                        <li>Verify compliance with a <a href="https://json-schema.org/">JSON Schema</a></li>
+                    </ul>
+                    <h1 id="example"><a class="header-anchor" href="#example">Example</a></h1>
+                    <p>You are a zookeeper tending to your guests of all shapes and sizes.</p>
+                    <p>Run:</p>
+                    <pre>% kirill .
+error: harambe.json: EOF while parsing an object at line 3 column 0
+error: shere-khan.json: trailing comma at line 4 column 5</pre>
+                    <pre>% kirill -s species.json exhibit
+error: exhibit/bad-bear.json: Missing required property 'species'</pre>
+                    <h2 id="harambe.json"><a class="header-anchor" href="#harambe.json">harambe.json</a></h2>
+                    <p>Missing his closing curly brace.</p>
+                    <pre>{
+    "bananas": 3</pre>
+                    <h2 id="shere-khan.json"><a class="header-anchor" href="#shere-khan.json">shere-khan.json</a></h2>
+                    <p>Trailing comma.</p>
+                    <pre>{
+    "fears": [
+        "man cub",
+    ]
+}</pre>
+                    <h2 id="species.json"><a class="header-anchor" href="#species.json">species.json</a></h2>
+                    <p>Valid.</p>
+                    <pre>{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "genus": {
+            "type": "string"
+        },
+        "species": {
+            "type": "string"
+        },
+        "common_names": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "genus",
+        "species"
+    ]
+}</pre>
+                    <h2 id="exhibit/bad-bear.json"><a class="header-anchor" href="#exhibit-bad-bear.json">exhibit/bad-bear.json</a></h2>
+                    <p>Missing required field <code>species</code>.</p>
+                    <pre>{
+    "genus": "Ursus",
+    "common_names": [
+        "bear"
+    ]
+}</pre>
+                    <h1 id="debrief"><a class="header-anchor" href="#debrief">Debrief</a></h1>
+                    <p>What have we accomplished so far?</p>
+                    <ul>
+                        <li>Scan projects for JSON syntax errors.</li>
+                        <li>Validate documents against JSON schemas.</li>
+                    </ul>
+                    <p>Try kirill in your home directory.</p>
+                </div>
+            </div>
+            <footer id="footer" class="p-4 text-center mt-auto">
+                <p>
+                    <a href="https://bsky.app/profile/n4j33m.bsky.social"  data-bs-toggle="tooltip" data-bs-placement="top" title="Bluesky"><i class="bi bi-bluesky fs-4 me-1"></i></a>
+                    <a href="https://www.qrzcq.com/call/N4JMA" data-bs-toggle="tooltip" data-bs-placement="top" title="Ham"><i class="bi bi-broadcast fs-4"></i></a>
+                </p>
+                <p class="fst-italic">
+                    Copyright (c) Andrew Pennebaker. All rights reserved.
+                </p>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.toc@0.4.0/jquery.toc.min.js"></script>
+    <script src="toc.js"></script>
+    <script src="clipboard.js"></script>
+</body>
+</html>

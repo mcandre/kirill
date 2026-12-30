@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="mandoc.css" type="text/css" media="all"/>
+  <title>KIRILL(1)</title>
+</head>
+<body>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">KIRILL(1)</td>
+    <td class="head-vol">General Commands Manual</td>
+    <td class="head-rtitle">KIRILL(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">kirill</code> &#x2014; <span class="Nd">JSON
+    validator</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<table class="Nm">
+  <tr>
+    <td><code class="Nm">kirill</code></td>
+    <td>[OPTIONS] &lt;path&gt; [&lt;path&gt; [&lt;path ...]]</td>
+  </tr>
+</table>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><code class="Nm">kirill</code> scans projects large and small for
+    JSON correctness.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<p class="Pp"><code class="Fl">--5</code> <code class="Fl">---json5</code></p>
+<p class="Pp">Parse according to
+    <a class="Lk" href="https://json5.org/">JSON5</a></p>
+<p class="Pp"><code class="Fl">--l</code> <code class="Fl">---list</code></p>
+<p class="Pp">List JSON files.</p>
+<p class="Pp"><code class="Fl">--s</code> <code class="Fl">---schema</code>
+    <var class="Ar">&lt;path&gt;</var></p>
+<p class="Pp">Validate files against a given JSON Schema file.</p>
+<p class="Pp"><code class="Fl">--h</code> <code class="Fl">---help</code></p>
+<p class="Pp">Show usage menu.</p>
+<p class="Pp"><code class="Fl">--v</code> <code class="Fl">---version</code></p>
+<p class="Pp">Show version banner.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<div class="Bd Li">
+<pre>% kirill .
+error: harambe.json: EOF while parsing an object at line 3 column 0
+error: shere-khan.json: trailing comma at line 4 column 5
+
+% kirill -s species.json exhibit
+error: exhibit/bad-bear.json: Missing required property 'species'
+
+% cat harambe.json
+{
+    &quot;bananas&quot;: 3
+
+% cat shere-khan.json
+{
+    &quot;fears&quot;: [
+        &quot;man cub&quot;,
+    ]
+}
+
+% cat species.json
+{
+    &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;genus&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;species&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;common_names&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+            }
+        }
+    },
+    &quot;required&quot;: [
+        &quot;genus&quot;,
+        &quot;species&quot;
+    ]
+}
+
+% cat exhibit/bad-bear.json
+{
+    &quot;genus&quot;: &quot;Ursus&quot;,
+    &quot;common_names&quot;: [
+        &quot;bear&quot;
+    ]
+}</pre>
+</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp"><a class="Xr">style(9)</a></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="BUGS"><a class="permalink" href="#BUGS">BUGS</a></h1>
+<p class="Pp"><a class="Lk" href="https://github.com/mcandre/kirill/issues">GitHub
+    Issues</a></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="AUTHORS"><a class="permalink" href="#AUTHORS">AUTHORS</a></h1>
+<p class="Pp">Andrew Pennebaker &lt;n4jm4@pm.me&gt;</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="WWW"><a class="permalink" href="#WWW">WWW</a></h1>
+<p class="Pp"><a class="Lk" href="https://mcandre.github.io/kirill/">Homepage</a></p>
+<p class="Pp"><a class="Lk" href="https://crates.io/crates/kirill">Crate</a></p>
+<p class="Pp"><a class="Lk" href="https://docs.rs/kirill/latest/kirill/">API
+    Docs</a></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><a class="Xr">jq(1)</a></p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">December 29, 2026</td>
+    <td class="foot-os">macOS 26</td>
+  </tr>
+</table>
+</body>
+</html>

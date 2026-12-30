@@ -1,0 +1,99 @@
+.Dd December 29, 2026
+.Dt KIRILL 1
+.Os
+.Sh NAME
+.Nm kirill
+.Nd JSON validator
+.Sh SYNOPSIS
+.Nm
+[OPTIONS] <path> [<path> [<path ...]]
+.Sh DESCRIPTION
+.Nm
+scans projects large and small for JSON correctness.
+.Sh OPTIONS
+.Fl -5 --json5
+.Pp
+Parse according to
+.Lk "https://json5.org/" "JSON5"
+.Pp
+.Fl -l --list
+.Pp
+List JSON files.
+.Pp
+.Fl -s --schema Ar <path>
+.Pp
+Validate files against a given JSON Schema file.
+.Pp
+.Fl -h --help
+.Pp
+Show usage menu.
+.Pp
+.Fl -v --version
+.Pp
+Show version banner.
+.Sh EXAMPLES
+.Bd -literal
+% kirill .
+error: harambe.json: EOF while parsing an object at line 3 column 0
+error: shere-khan.json: trailing comma at line 4 column 5
+
+% kirill -s species.json exhibit
+error: exhibit/bad-bear.json: Missing required property 'species'
+
+% cat harambe.json
+{
+    "bananas": 3
+
+% cat shere-khan.json
+{
+    "fears": [
+        "man cub",
+    ]
+}
+
+% cat species.json
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "genus": {
+            "type": "string"
+        },
+        "species": {
+            "type": "string"
+        },
+        "common_names": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "genus",
+        "species"
+    ]
+}
+
+% cat exhibit/bad-bear.json
+{
+    "genus": "Ursus",
+    "common_names": [
+        "bear"
+    ]
+}
+.Ed
+.Sh EXIT STATUS
+.Xr style(9)
+.Sh BUGS
+.Lk https://github.com/mcandre/kirill/issues "GitHub Issues"
+.Sh AUTHORS
+Andrew Pennebaker <n4jm4@pm.me>
+.Sh WWW
+.Lk https://mcandre.github.io/kirill/ "Homepage"
+.Pp
+.Lk https://crates.io/crates/kirill "Crate"
+.Pp
+.Lk https://docs.rs/kirill/latest/kirill/ "API Docs"
+.Sh SEE ALSO
+.Xr jq 1

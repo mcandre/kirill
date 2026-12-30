@@ -9,10 +9,10 @@
 	clean-cargo \
 	clean-example \
 	clippy \
-	crit \
 	doc \
 	install \
 	lint \
+	mandoc \
 	publish \
 	rustfmt \
 	test \
@@ -43,7 +43,6 @@ clean-cargo:
 clean-example:
 	rm -f example/Cargo.lock
 	rm -rf example/target
-	rm -rf example/.crit
 
 clippy:
 	cargo clippy
@@ -59,6 +58,9 @@ lint: \
 	clippy \
 	doc \
 	rustfmt
+
+mandoc: man/man1/kirill.1
+	mandoc -T html -O style=mandoc.css man/man1/kirill.1 >docs/mandoc/kirill.html
 
 publish:
 	cargo publish
