@@ -6,29 +6,29 @@
 .Nd JSON validator
 .Sh SYNOPSIS
 .Nm
-[OPTIONS] <path> [<path> [<path ...]]
+[OPTIONS] <path> [<path> [...]]
 .Sh DESCRIPTION
 .Nm
 scans projects large and small for JSON correctness.
 .Sh OPTIONS
-.Fl -5 --json5
+.Fl 5 -json5
 .Pp
 Parse according to
 .Lk "https://json5.org/" "JSON5"
 .Pp
-.Fl -l --list
-.Pp
-List JSON files.
-.Pp
-.Fl -s --schema Ar <path>
-.Pp
-Validate files against a given JSON Schema file.
-.Pp
-.Fl -h --help
+.Fl h -help
 .Pp
 Show usage menu.
 .Pp
-.Fl -v --version
+.Fl l -list
+.Pp
+List JSON files.
+.Pp
+.Fl s -schema Ar <path>
+.Pp
+Validate files against a given JSON Schema file.
+.Pp
+.Fl v -version
 .Pp
 Show version banner.
 .Sh EXAMPLES
